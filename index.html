@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MindForge — Quiz Game</title>
+  <link rel="icon" href="images/logo.png" type="image/png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="brand-logo"><span>⚒️</span></div>
+        <h1>MindForge</h1>
+      </div>
+      <div class="pill" id="highScorePill" aria-live="polite">
+        🏅 High Score: <strong id="highScore">0</strong>
+      </div>
+    </header>
+
+    <!-- Start Screen -->
+    <section id="start" class="card screen active" aria-labelledby="title">
+      <h2 class="title" id="title">Where knowledge is forged into power.</h2>
+      <p class="subtitle">Sharpen your mind through quick-fire questions. Pick a category and difficulty, then hit <strong>Start</strong>.</p>
+
+      <div class="row" role="group" aria-label="Category">
+        <div class="pill">Category:
+          <select id="category">
+            <option value="all">All</option>
+            <option value="science">Science</option>
+            <option value="history">History</option>
+            <option value="logic">Logic</option>
+            <option value="pop">Pop Culture</option>
+          </select>
+        </div>
+        <div class="pill">Difficulty:
+          <select id="difficulty">
+            <option value="mixed">Mixed</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+        <div class="pill">Questions:
+          <select id="qCount">
+            <option>5</option>
+            <option selected>10</option>
+            <option>15</option>
+          </select>
+        </div>
+        <div class="pill">Time/Question:
+          <select id="perTime">
+            <option value="12">12s</option>
+            <option value="15" selected>15s</option>
+            <option value="20">20s</option>
+            <option value="0">No timer</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="startBtn">▶ Start</button>
+        <button class="secondary" id="howBtn">ℹ️ How to play</button>
+        <button class="secondary" id="resetHi">🔁 Reset High Score</button>
+      </div>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section id="quiz" class="card screen" aria-live="polite">
+      <div class="topbar">
+        <div class="pill">Q <span id="qIdx">1</span>/<span id="qTotal">10</span></div>
+        <div class="progress" aria-label="Progress"><div class="bar" id="bar"></div></div>
+        <div class="pill timer">⏳ <span id="time">15</span>s</div>
+      </div>
+      <h3 class="question" id="question">Question text</h3>
+      <div class="choices" id="choices"></div>
+      <div class="foot">
+        <div class="pill" id="streakPill">🔥 Streak: <strong id="streak">0</strong></div>
+        <button class="secondary" id="skipBtn" title="Skip this question">Skip ↷</button>
+      </div>
+    </section>
+
+    <!-- Results Screen -->
+    <section id="result" class="card screen" aria-labelledby="resTitle">
+      <h2 id="resTitle">Results</h2>
+      <p class="score-big" id="scoreBig">0 / 0</p>
+      <div class="badge" id="badge">🏅 Rank: Novice</div>
+      <div class="grid">
+        <div class="tile" id="timeStat">⏱️ Avg Time: —</div>
+        <div class="tile" id="streakStat">🔥 Best Streak: —</div>
+        <div class="tile" id="accStat">🎯 Accuracy: —</div>
+      </div>
+      <div class="controls">
+        <button id="playAgain">Play Again</button>
+        <button class="secondary" id="backHome">Back to Menu</button>
+      </div>
+    </section>
+  </div>
+
+  <template id="choiceT">
+    <button class="choice"></button>
+  </template>
+
+  <dialog id="how">
+    <div class="card" style="max-width:640px">
+      <h3>How to Play MindForge</h3>
+      <ul>
+        <li>Select a category, difficulty, and number of questions.</li>
+        <li>Answer before the timer ends (or disable the timer).</li>
+        <li>Earn a 🔥 streak bonus for consecutive correct answers.</li>
+        <li>At the end, view your rank and stats. Try to beat your high score!</li>
+      </ul>
+      <div class="controls"><button id="closeHow">Close</button></div>
+    </div>
+  </dialog>
+
+  <!-- Scripts -->
+  <script src="js/questions.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
